@@ -251,6 +251,18 @@ section{padding:6rem 0}
 .pc li{display:flex;align-items:flex-start;gap:10px;padding:5px 0;break-inside:avoid}
 .pc li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:1px;background:var(--honey)}
 
+/* sponsors */
+#sponsors{padding:4.5rem 0}
+#sponsors .head{margin-left:auto;margin-right:auto;text-align:center}
+#sponsors .head p{color:var(--muted)}
+.sponsors{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;list-style:none;margin:0;padding:0}
+.sponsors li{flex:0 1 18rem}
+.sponsors a{display:flex;align-items:center;justify-content:center;height:9rem;padding:1.5rem 2rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.sponsors a:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.sponsors a:focus-visible{outline:none;box-shadow:var(--shadow-lg),0 0 0 3px var(--honey)}
+.sponsors img{display:block;max-width:100%;max-height:5.5rem;width:auto;height:auto}
+.sponsors .aws img{max-height:4.75rem}
+
 /* call for papers */
 .cfp-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3.5rem;align-items:start;margin-bottom:3.75rem}
 .cfp-intro .lead{font-size:1.25rem;line-height:1.55;color:var(--ink)}
@@ -473,7 +485,8 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
       <li><a href="#dates">Dates</a></li>
       <li><a href="#schedule">Program</a></li>
       <li><a href="#organizers">Organizers</a></li>
-      <li><a href="#audience">Audience</a></li>
+      <li><a href="#sponsors">Sponsors</a></li>
+      <li><a href="https://github.com/zykhoo/GoldilocksWorkshop" target="_blank" rel="noopener">Audience</a></li>
     </ul>
   </div>
 </nav>
@@ -902,6 +915,19 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
         <li>Xiangyi Wang</li><li>Van-Anh Nguyen</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section id="sponsors" class="band-2">
+  <div class="wrap">
+    <div class="head">
+      <h2>Sponsors</h2>
+      <p>We gratefully acknowledge the support of our sponsors.</p>
+    </div>
+    <ul class="sponsors">
+      <li class="aws"><a href="https://aws.amazon.com/" target="_blank" rel="noopener"><img src="sponsors/aws.svg" alt="Amazon Web Services" width="304" height="182" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.nus.edu.sg/" target="_blank" rel="noopener"><img src="sponsors/nus.svg" alt="National University of Singapore" width="475" height="218" loading="lazy" decoding="async"></a></li>
+    </ul>
   </div>
 </section>
 
