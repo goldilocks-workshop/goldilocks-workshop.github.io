@@ -243,6 +243,12 @@ section{padding:6rem 0}
 #organizers .person{padding:1.75rem 1.2rem 1.4rem}
 #organizers .mono{width:5.75rem;height:5.75rem}
 #organizers .person h3{font-size:1.16rem}
+/* program committee student leads: five to a row, centred; no homepage links, so no pointer or lift */
+#pc-leads .people{display:flex;flex-wrap:wrap;justify-content:center}
+#pc-leads .person{flex:0 1 calc((100% - 6rem) / 5);cursor:auto}
+#pc-leads .person:hover{transform:none;box-shadow:var(--shadow)}
+#pc-leads .person:hover .mono{box-shadow:0 0 0 2px var(--honey),0 10px 20px -10px rgba(30,43,35,.5)}
+#pc-leads .person h3{margin:0}
 .sub{margin-top:3.5rem}
 .sub-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1.5rem;margin-bottom:1.25rem}
 .sub-h h3{margin:0}
@@ -409,6 +415,7 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
   .cats-intro{grid-column:1/-1;padding:0}
   .rtx,.agenda{grid-template-columns:1fr}
   #organizers .people{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #pc-leads .person{flex-basis:calc((100% - 3rem) / 3)}
 }
 @media (max-width:860px){
   section{padding:4.25rem 0}
@@ -431,6 +438,7 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
   #speakers .person{flex-basis:calc((100% - 1.5rem) / 2)}
   #organizers .people{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
   #organizers .person{padding:1.5rem .9rem 1.3rem}
+  #pc-leads .person{flex-basis:calc((100% - 2rem) / 3)}
   .curve-fig{padding:1rem 1rem .9rem}
   .readout,.curve-fig figcaption{white-space:normal}
   .readout{min-height:3.4rem}
@@ -454,6 +462,9 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
   #speakers .person,#organizers .person{display:grid;grid-template-columns:4.5rem 1fr;column-gap:1rem;align-items:start;text-align:left;padding:1.2rem 1.1rem}
   #speakers .mono,#organizers .mono{width:4.5rem;height:4.5rem;margin:0;grid-row:1/span 4}
   #speakers .person > :not(.mono),#organizers .person > :not(.mono){grid-column:2}
+  /* student lead cards hold only a name, so centre it beside the photo */
+  #pc-leads .person{align-items:center}
+  #pc-leads .mono{grid-row:auto}
   .person .foot{padding-top:.75rem}
   .person .lens{padding-top:.7rem}
   .tags{justify-content:flex-start}
@@ -894,6 +905,34 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
         <p>Research Fellow</p>
         <p class="aff">National University of Singapore and AI Singapore</p>
       </article>
+    </div>
+
+    <div class="sub" id="pc-leads">
+      <div class="sub-h">
+        <h3>Program committee student leads</h3>
+      </div>
+      <div class="people">
+        <article class="person">
+          <div class="mono"><img src="photos/ryan.jpeg" alt="" loading="lazy" decoding="async"></div>
+          <h3>Ryan Wei Heng Quek</h3>
+        </article>
+        <article class="person">
+          <div class="mono"><img src="photos/thanh.jpeg" alt="" loading="lazy" decoding="async"></div>
+          <h3>Quang Thanh Tran</h3>
+        </article>
+        <article class="person">
+          <div class="mono"><img src="photos/zhiliang.jpeg" alt="" loading="lazy" decoding="async"></div>
+          <h3>Zhiliang Chen</h3>
+        </article>
+        <article class="person">
+          <div class="mono"><img src="photos/alfred.jpeg" alt="" loading="lazy" decoding="async"></div>
+          <h3>Alfred Wei Lun Leong</h3>
+        </article>
+        <article class="person">
+          <div class="mono"><img src="photos/shaoyong.jpeg" alt="" loading="lazy" decoding="async"></div>
+          <h3>Shao Yong Ong</h3>
+        </article>
+      </div>
     </div>
 
     <div class="sub">
