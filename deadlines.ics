@@ -1,0 +1,70 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Goldilocks Workshop//ICLR 2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Goldilocks Workshop ICLR 2027
+BEGIN:VEVENT
+UID:goldilocks-iclr2027-0@goldilocks-workshop.github.io
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Goldilocks @ ICLR 2027: Main + Tiny Papers submission deadline (11:
+ 59 pm AoE)
+URL:https://goldilocks-workshop.github.io/#dates
+DESCRIPTION:https://goldilocks-workshop.github.io/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:goldilocks-iclr2027-1@goldilocks-workshop.github.io
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Goldilocks @ ICLR 2027: Main + Tiny Papers decisions released
+URL:https://goldilocks-workshop.github.io/#dates
+DESCRIPTION:https://goldilocks-workshop.github.io/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:goldilocks-iclr2027-2@goldilocks-workshop.github.io
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Goldilocks @ ICLR 2027: camera-ready and posters due\; Collaboratio
+ n Track opens
+URL:https://goldilocks-workshop.github.io/#dates
+DESCRIPTION:https://goldilocks-workshop.github.io/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:goldilocks-iclr2027-3@goldilocks-workshop.github.io
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:Goldilocks @ ICLR 2027: Collaboration Track submission deadline (11
+ :59 pm AoE)
+URL:https://goldilocks-workshop.github.io/#dates
+DESCRIPTION:https://goldilocks-workshop.github.io/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:goldilocks-iclr2027-4@goldilocks-workshop.github.io
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:Goldilocks @ ICLR 2027: Collaboration Track decisions
+URL:https://goldilocks-workshop.github.io/#dates
+DESCRIPTION:https://goldilocks-workshop.github.io/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:goldilocks-iclr2027-5@goldilocks-workshop.github.io
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270501
+SUMMARY:Goldilocks Workshop at ICLR 2027\, San Francisco (29 or 30 April\, 
+ TBC)
+URL:https://goldilocks-workshop.github.io/#dates
+DESCRIPTION:https://goldilocks-workshop.github.io/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
