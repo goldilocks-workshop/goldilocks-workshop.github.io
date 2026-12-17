@@ -514,8 +514,8 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
           <li class="m-day">Full day, in person</li>
         </ul>
         <div class="btns">
-          <a class="btn btn-gold" href="#cfp">Call for papers</a>
-          <a class="btn btn-line" href="#dates">Important dates</a>
+          <a class="btn btn-gold" href="#cfp" data-goatcounter-click="cta: call for papers">Call for papers</a>
+          <a class="btn btn-line" href="#dates" data-goatcounter-click="cta: important dates">Important dates</a>
         </div>
       </div>
 
@@ -915,7 +915,7 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
           <h3>Ryan Wei Heng Quek</h3>
         </article>
         <article class="person">
-          <div class="mono"><img src="photos/thanh.jpeg" alt="Quang Thanh Tran" width="300" height="300" loading="lazy" decoding="async"></div>
+          <div class="mono"><img src="photos/thanh.jpeg" alt="Quang Thanh Tran" width="400" height="400" loading="lazy" decoding="async"></div>
           <h3>Quang Thanh Tran</h3>
         </article>
         <article class="person">
@@ -1137,5 +1137,16 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
   onScroll();
 })();
 </script>
+<script>
+// GoatCounter click events (hero buttons are tagged in the HTML): menu, email and outbound links.
+document.querySelectorAll('a[href]').forEach(function (a) {
+  if (a.dataset.goatcounterClick) return;
+  var h = a.getAttribute('href');
+  if (/^https?:/.test(h)) { a.dataset.goatcounterClick = 'out: ' + a.hostname + a.pathname; a.dataset.goatcounterTitle = a.textContent.trim(); }
+  else if (/^mailto:/.test(h)) a.dataset.goatcounterClick = 'email';
+  else if (h.charAt(0) === '#' && a.closest('nav')) a.dataset.goatcounterClick = 'menu: ' + h.slice(1);
+});
+</script>
+<script data-goatcounter="https://goldilocks-workshop.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
