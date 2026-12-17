@@ -1,0 +1,38 @@
+# Checks the site on every push and pull request, and every Monday morning (Singapore).
+# Deploy needs no workflow: GitHub Pages publishes main automatically.
+#   html:  the page is valid HTML (unclosed or stray tags break the layout).
+#   links: no dead links (speaker pages, papers, sponsors) and no missing local files.
+name: Check site
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes html-validate@9 --preset standard index.html
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          fail: true
+          # LinkedIn, X and Google Scholar block automated checks, so they are skipped.
+          args: >-
+            --no-progress --max-retries 3 --timeout 30
+            --accept 200,204,206,429
+            --exclude 'linkedin\.com' --exclude '(^|\.)x\.com' --exclude 'twitter\.com'
+            --exclude 'scholar\.google\.com'
+            --exclude '^https://goldilocks-workshop\.github\.io'
+            './**/*.html'
