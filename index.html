@@ -273,9 +273,9 @@ section{padding:6rem 0}
 .cfp-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3.5rem;align-items:start;margin-bottom:3.75rem}
 .cfp-intro .lead{font-size:1.25rem;line-height:1.55;color:var(--ink)}
 .cfp-intro p:last-child{margin:0;color:var(--muted)}
-.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
 .track{display:flex;flex-direction:column;padding:1.7rem 1.6rem 1.5rem;border-top:4px solid var(--honey)}
-.track:nth-child(3){border-top-color:var(--cold)}
+.track:nth-child(2){border-top-color:var(--cold)}
 .track h4{margin-bottom:.9rem}
 .len{display:flex;align-items:baseline;gap:.45rem;margin:0 0 1rem;padding-bottom:1rem;border-bottom:1px solid var(--line);color:var(--muted);font-size:.95rem}
 .len.pair{margin-bottom:.7rem;padding-bottom:.7rem;border-bottom-style:dashed}
@@ -321,6 +321,10 @@ details .body p:last-child{margin-bottom:0}
 .portal::before{content:"";flex:none;width:1.15rem;height:1.15rem;margin-top:.25rem;background:var(--bark);-webkit-mask:var(--i-info) center/contain no-repeat;mask:var(--i-info) center/contain no-repeat}
 
 .awards{margin:1.25rem 0 0;color:var(--muted)}
+.short-note{margin:1.5rem 0 0;padding:1.25rem 1.4rem;border:1.5px dashed var(--rule);border-radius:12px;color:var(--muted);font-size:.95rem}
+.reviewers{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2rem;margin:3rem 0 0;padding:1.75rem 2rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--honey);border-radius:var(--radius);box-shadow:var(--shadow)}
+.reviewers h3{margin:0 0 .4rem}
+.reviewers p{margin:0;max-width:40rem;color:var(--muted)}
 
 /* dates: vertical timeline */
 #dates .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);column-gap:4.5rem;align-items:start}
@@ -673,30 +677,25 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
     </div>
 
     <div class="sub-h">
-      <h3>Three tracks</h3>
+      <h3>Two tracks</h3>
       <p>Page limits exclude references and appendices.</p>
     </div>
     <div class="tracks">
       <article class="track">
         <h4>Main Track</h4>
         <p class="len pair"><small>Up to</small><b>8</b>pages <i>Full paper</i></p>
-        <p class="len"><small>Up to</small><b>4</b>pages <i>Short paper</i></p>
+        <p class="len"><b>3–5</b>pages <i>Short paper</i></p>
         <p>Novel or ongoing work, reviewed double-blind by at least two reviewers.</p>
         <p class="chips"><span class="chip due">Due 1 Feb 2027</span><span class="chip prize">Best paper awards</span></p>
       </article>
       <article class="track">
-        <h4>Tiny Papers Track</h4>
-        <p class="len"><small>Up to</small><b>2</b>pages</p>
-        <p>Late-breaking or less-than-full-length work, such as a simple unpublished idea, a modest self-contained theoretical result, a follow-up experiment or re-analysis, or a fresh perspective on published work.</p>
-        <p class="chips"><span class="chip due">Due 1 Feb 2027</span><span class="chip prize">Best paper awards</span></p>
-      </article>
-      <article class="track">
         <h4>Collaboration Track</h4>
-        <p class="len"><small>Up to</small><b>2</b>pages</p>
-        <p>Builds on an accepted Main or Tiny Papers paper, with at least one original author and at least one new collaborator, so attendees who did not submit can develop ideas with workshop authors. Early-stage ideas without experiments are welcome. These papers are not peer-reviewed; organizers judge them for relevance to the workshop.</p>
+        <p class="len"><small>Up to</small><b>3</b>pages</p>
+        <p>Builds on an accepted Main Track paper, with at least one original author and at least one new collaborator, so attendees who did not submit can develop ideas with workshop authors. Early-stage ideas without experiments are welcome. Papers in this track will not be peer-reviewed; instead, they will be judged by the organizers for relevance to the workshop. The aim is to encourage rapid cross-paper collaboration while giving participants a lightweight, timestamped way to stake out promising new ideas developed via the workshop.</p>
         <p class="chips"><span class="chip due">Due 27 Apr 2027</span><span class="chip prize">Incentive awards</span></p>
       </article>
     </div>
+    <p class="short-note">Since 2025, ICLR has discontinued the separate “Tiny Papers” track, and is instead requiring each workshop to accept short (3⁠–⁠5 pages in ICLR format, exact page length to be determined by each workshop) paper submissions, with an eye towards inclusion; see the <a href="https://iclr.cc/Conferences/2025/CallForTinyPapers" target="_blank" rel="noopener">history of the ICLR tiny papers initiative</a>. Authors of these papers will be earmarked for potential funding from ICLR, but need to submit a separate application for Financial Assistance that evaluates their eligibility. This application for Financial Assistance to attend ICLR 2027 will become available on <a href="https://iclr.cc/Conferences/2027/" target="_blank" rel="noopener">iclr.cc/Conferences/2027</a> in February.</p>
 
     <div class="statement">
       <h3>Goldilocks statement</h3>
@@ -762,17 +761,25 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
       <ul class="rules">
         <li><strong>Format and review:</strong> Submissions use the ICLR 2027 template. Each submitted paper must nominate one reciprocal reviewer. </li>
         <li><strong>Novel or ongoing work:</strong> Papers published at archival venues, including the ICLR 2027 main conference, will not be considered.</li>
-        <li><strong>AI policy:</strong> All submissions must comply with the ICLR 2027 AI Policy for Authors. AI assistance is permitted, but short and tiny papers must be written primarily by humans.</li>
-        <li><strong>Non-archival:</strong> Accepted Main, Tiny and Collaboration Track papers will be hosted publicly on this website and on OpenReview, as a record of the ideas and collaborations developed through the workshop.</li>
+        <li><strong>AI policy:</strong> Authors must follow the <a href="https://iclr.cc/Conferences/2027/AIPolicyForAuthors" target="_blank" rel="noopener">ICLR 2027 AI Policy for Authors</a>, including its AI-use disclosure section. Reviewers must follow the <a href="https://iclr.cc/Conferences/2027/AIPolicyForReviewers" target="_blank" rel="noopener">ICLR 2027 AI Policy for Reviewers</a>. AI assistance is permitted, but AI systems may not act as primary authors or reviewers in any track. AI-generated papers are not permitted as short papers.</li>
+        <li><strong>Non-archival:</strong> Accepted Main Track and Collaboration Track papers will be hosted publicly on this website and on OpenReview, as a record of the ideas and collaborations developed through the workshop.</li>
       </ul>
     </div>
 
     <div class="rules-wrap">
       <h3>Awards and support</h3>
-      <p class="awards">Funding for awards, travel and refreshments is already secured. Best paper awards in the Main and Tiny Papers tracks total US$1,000. Incentive awards in the Collaboration Track total US$500. Travel grants of US$3,000 support attendees who need them, including young researchers. A further US$1,000 covers the lunch and coffee breaks after the roundtables.</p>
+      <p class="awards">Funding for awards, travel and refreshments is already secured. Best paper awards in the Main Track total US$1,000. Incentive awards in the Collaboration Track total US$500. Travel grants of US$3,000 support attendees who need them, including young researchers. A further US$1,000 covers the lunch and coffee breaks after the roundtables.</p>
     </div>
 
     <p class="portal"><span>Authors can submit papers on <a href="https://openreview.net/group?id=ICLR.cc/2027/Workshop/Goldilocks" target="_blank" rel="noopener">OpenReview</a>, using the ICLR 2027 author kit.</span></p>
+
+    <div class="reviewers" id="reviewers">
+      <div>
+        <h3>Sign up as a reviewer</h3>
+        <p>We welcome reviewers working on agents, optimization and related areas. If you would like to review for the workshop, please fill in the sign-up form.</p>
+      </div>
+      <a class="btn btn-gold" href="https://forms.gle/28M2cWBLoWQbzwsy5" target="_blank" rel="noopener" data-goatcounter-click="cta: reviewer sign-up">Reviewer sign-up form</a>
+    </div>
   </div>
 </section>
 
@@ -780,10 +787,10 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
   <div class="wrap">
     <h2>Important dates</h2>
     <ol class="timeline">
-      <li data-date="2026-12-01"><time datetime="2026-12-01">1 Dec 2026</time><div class="ev"><p>Call for papers opens <span class="chip mt">Main + Tiny</span></p></div></li>
-      <li data-date="2027-02-01"><time datetime="2027-02-01">1 Feb 2027</time><div class="ev"><p>Submission deadline <span class="chip mt">Main + Tiny</span></p></div></li>
-      <li data-date="2027-02-26"><time datetime="2027-02-26">26 Feb 2027</time><div class="ev"><p>Final decisions and reviews released, accepted papers public on OpenReview <span class="chip mt">Main + Tiny</span></p></div></li>
-      <li data-date="2027-04-01"><time datetime="2027-04-01">1 Apr 2027</time><div class="ev"><p>Camera-ready papers and posters due <span class="chip mt">Main + Tiny</span></p><p>Call for papers opens <span class="chip co">Collaboration</span></p></div></li>
+      <li data-date="2026-12-01"><time datetime="2026-12-01">1 Dec 2026</time><div class="ev"><p>Call for papers opens <span class="chip mt">Main</span></p></div></li>
+      <li data-date="2027-02-01"><time datetime="2027-02-01">1 Feb 2027</time><div class="ev"><p>Submission deadline <span class="chip mt">Main</span></p></div></li>
+      <li data-date="2027-02-26"><time datetime="2027-02-26">26 Feb 2027</time><div class="ev"><p>Final decisions and reviews released, accepted papers public on OpenReview <span class="chip mt">Main</span></p></div></li>
+      <li data-date="2027-04-01"><time datetime="2027-04-01">1 Apr 2027</time><div class="ev"><p>Camera-ready papers and posters due <span class="chip mt">Main</span></p><p>Call for papers opens <span class="chip co">Collaboration</span></p></div></li>
       <li data-date="2027-04-27"><time datetime="2027-04-27">27 Apr 2027</time><div class="ev"><p>Submission deadline <span class="chip co">Collaboration</span></p></div></li>
       <li data-date="2027-04-28"><time datetime="2027-04-28">28 Apr 2027</time><div class="ev"><p>Final decisions <span class="chip co">Collaboration</span></p></div></li>
       <li data-date="2027-04-30" class="final"><time datetime="2027-04-29">29 or 30 Apr 2027</time><div class="ev"><p>Workshop day in San Francisco</p></div></li>
@@ -936,7 +943,7 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
     <div class="sub">
       <div class="sub-h">
         <h3>Program committee</h3>
-        <p>42 members</p>
+        <p>42 members. <a href="#reviewers">Sign up as a reviewer</a></p>
       </div>
       <ul class="pc">
         <li>Rachael Hwee Ling Sim</li><li>Zhan Wei Lim</li><li>Ryan Wei Heng Quek</li><li>Quang Thanh Tran</li>
