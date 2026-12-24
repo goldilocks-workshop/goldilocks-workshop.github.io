@@ -77,9 +77,9 @@ strong{font-weight:600}
 .kicker{display:block;margin:0 0 .55rem;font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--honey-ink)}
 
 /* sections: lichen and sage bands, one forest band */
-section{padding:6rem 0}
+section{padding:4rem 0}
 .band-2{background:var(--paper-2)}
-.head{max-width:74ch;margin-bottom:2.75rem}
+.head{max-width:74ch;margin-bottom:1.75rem}
 #zones .head{max-width:none}
 .lead{font-size:1.15rem;line-height:1.6;color:var(--muted);margin:0}
 
@@ -101,7 +101,7 @@ section{padding:6rem 0}
 .nav ul a.active{color:var(--ink);background:var(--honey-soft)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;color:var(--cream);padding:4.5rem 0 8.5rem;
+.hero{position:relative;overflow:hidden;color:var(--cream);padding:3.75rem 0 6.5rem;
   background:
     radial-gradient(1000px 540px at 88% 70%,rgba(227,167,47,.2),transparent 62%),
     radial-gradient(760px 520px at -8% 110%,rgba(63,101,135,.3),transparent 60%),
@@ -121,7 +121,8 @@ section{padding:6rem 0}
 .meta li{display:inline-flex;align-items:center;gap:.5rem}
 .meta li::before{content:"";flex:none;width:1.05rem;height:1.05rem;background:var(--honey);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 .meta .m-cal{--ic:var(--i-cal)}.meta .m-pin{--ic:var(--i-pin)}.meta .m-day{--ic:var(--i-clock)}
-.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btns .btn{padding-inline:1rem}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.98rem;transition:transform .15s,background .15s,border-color .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn-gold{background:var(--honey);color:var(--forest);box-shadow:0 10px 28px -12px rgba(227,167,47,.9),inset 0 1px 0 rgba(255,255,255,.35)}
@@ -130,6 +131,7 @@ section{padding:6rem 0}
 .btn-gold:hover::after{transform:translateX(3px)}
 .btn-line{border:1.5px solid rgba(238,240,228,.3);color:var(--cream);background:rgba(238,240,228,.03)}
 .btn-line:hover{border-color:var(--cream);background:rgba(238,240,228,.08)}
+.track .btn{align-self:flex-start;padding:.7rem 1.2rem}
 
 .curve-fig{margin:0;padding:1.5rem 1.6rem 1.25rem;border-radius:22px;background:linear-gradient(180deg,rgba(238,240,228,.075),rgba(238,240,228,.03));border:1px solid rgba(238,240,228,.13);box-shadow:0 40px 80px -40px rgba(0,0,0,.65),inset 0 1px 0 rgba(238,240,228,.07)}
 .curve-fig svg{width:100%;height:auto;display:block;overflow:visible}
@@ -171,7 +173,7 @@ section{padding:6rem 0}
 .facts + main > section:first-child{padding-top:5rem}
 
 /* cards (shared) */
-.zone-col,.aims,.person,.track,.cat,.sched > div,.estimate,.access > article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.zone-col,.person,.track,.cat,.sched > div,.estimate,.access > article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 /* cards rise into place as they scroll into view */
 @supports (animation-timeline:view()){
   .zone-col,.person,.track,.sched > div{animation:rise linear both;animation-timeline:view();animation-range:entry 5% cover 22%}
@@ -196,6 +198,8 @@ section{padding:6rem 0}
 /* zones */
 .zones{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
 .zone-col{--accent:var(--honey);display:flex;flex-direction:column;padding:1.9rem 1.75rem 1.75rem;border-top:4px solid var(--accent);transition:transform .2s,box-shadow .2s}
+/* same rows across the three cards, so titles, text and example boxes line up */
+@media (min-width:861px){@supports (grid-template-rows:subgrid){.zone-col{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.zones .zone-col .eg{margin-top:.25rem}}}
 .zone-col:nth-child(1){--accent:var(--hot)}
 .zone-col:nth-child(3){--accent:var(--cold)}
 .zone-col:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
@@ -206,13 +210,17 @@ section{padding:6rem 0}
 .zone-col .eg::before{content:"Example";display:block;margin-bottom:.3rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--bark)}
 
 /* motivation */
-.split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:3rem 4rem;align-items:start}
-.aims{padding:2rem 2rem 1.4rem}
-.aims h3{color:var(--forest);margin-bottom:.25rem}
-.aims > p{color:var(--muted);margin:0}
-.aims ol{list-style:none;counter-reset:aim;margin:1.1rem 0 0;padding:0}
-.aims li{counter-increment:aim;position:relative;padding:1rem 0 1rem 3.4rem;border-top:1px solid var(--line)}
-.aims li::before{content:counter(aim,decimal-leading-zero);position:absolute;left:0;top:.9rem;font:400 1.5rem/1.1 var(--serif);color:var(--honey-ink)}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem 3.5rem;align-items:stretch}
+.motivation h2{margin-bottom:1.1rem}
+.motivation h2 + p{font-size:1.15rem;line-height:1.6}
+.motivation h2 ~ p + p{color:var(--muted)}
+.motivation p:last-child{margin-bottom:0}
+.aims{display:flex;flex-direction:column;padding:1.5rem 1.6rem .6rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.aims h3{margin-bottom:.25rem}
+.aims > p{color:var(--muted);margin:0 0 .9rem;font-size:.95rem}
+.aims ol{flex:1;list-style:none;counter-reset:aim;margin:0;padding:0;display:grid;align-content:stretch}
+.aims li{counter-increment:aim;display:grid;grid-template-columns:1.4rem minmax(0,1fr);column-gap:.9rem;align-content:center;align-items:start;padding:.85rem 0;border-top:1px solid var(--line)}
+.aims li::before{content:counter(aim);font:400 1.6rem/1.75rem var(--serif);color:var(--honey-ink)}
 .agenda{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:1.25rem 3rem;align-items:center;padding:2rem 2.25rem;border-radius:var(--radius);color:#D5DCCE;background:radial-gradient(520px 260px at 100% 0,rgba(227,167,47,.22),transparent 70%),radial-gradient(420px 260px at 0 120%,rgba(63,101,135,.28),transparent 70%),var(--forest);box-shadow:var(--shadow-lg)}
 .agenda-title{display:flex;align-items:center;gap:1.1rem}
 .agenda-title svg{flex:none;width:3.4rem;height:3.4rem;color:var(--cream)}
@@ -249,7 +257,7 @@ section{padding:6rem 0}
 #pc-leads .person:hover{transform:none;box-shadow:var(--shadow)}
 #pc-leads .person:hover .mono{box-shadow:0 0 0 2px var(--honey),0 10px 20px -10px rgba(30,43,35,.5)}
 #pc-leads .person h3{margin:0}
-.sub{margin-top:3.5rem}
+.sub{margin-top:2.5rem}
 .sub-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1.5rem;margin-bottom:1.25rem}
 .sub-h h3{margin:0}
 .sub-h p{margin:0;font-size:.92rem;color:var(--muted)}
@@ -258,7 +266,7 @@ section{padding:6rem 0}
 .pc li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:1px;background:var(--honey)}
 
 /* sponsors */
-#sponsors{padding:4.5rem 0}
+#sponsors{padding:3.5rem 0}
 #sponsors .head{margin-left:auto;margin-right:auto;text-align:center}
 #sponsors .head p{color:var(--muted)}
 .sponsors{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;list-style:none;margin:0;padding:0}
@@ -270,7 +278,7 @@ section{padding:6rem 0}
 .sponsors .aws img{max-height:4.75rem}
 
 /* call for papers */
-.cfp-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3.5rem;align-items:start;margin-bottom:3.75rem}
+.cfp-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3.5rem;align-items:start;margin-bottom:2.5rem}
 .cfp-intro .lead{font-size:1.25rem;line-height:1.55;color:var(--ink)}
 .cfp-intro p:last-child{margin:0;color:var(--muted)}
 .tracks{display:grid;gap:1.5rem}
@@ -294,15 +302,16 @@ section{padding:6rem 0}
 .cat .slot::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--honey)}
 .cat.pm .slot::before{background:var(--bark)}
 .cat p{margin:0;color:var(--muted)}
-.statement{position:relative;background:linear-gradient(135deg,var(--honey-soft),#F9E9BC 60%,#FBF0CF);border:1px solid rgba(201,146,30,.22);border-radius:var(--radius);padding:2.25rem 2.25rem 2rem;margin:3.5rem 0 0;box-shadow:var(--shadow);overflow:hidden}
+.statement{position:relative;background:linear-gradient(135deg,var(--honey-soft),#F9E9BC 60%,#FBF0CF);border:1px solid rgba(201,146,30,.22);border-radius:var(--radius);padding:1.6rem 1.75rem 1.5rem;margin:2.5rem 0 0;box-shadow:var(--shadow);overflow:hidden}
 .statement::before{content:"“";position:absolute;right:1.75rem;top:.75rem;font:400 9rem/1 var(--serif);color:rgba(107,74,53,.12);pointer-events:none}
 .statement h3{font-size:1.45rem}
-.statement blockquote{margin:1rem 0 0;padding-left:1rem;border-left:3px solid var(--bark);font-family:var(--serif);font-size:1.1rem;line-height:1.5}
+.statement .examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2.5rem;margin-top:1rem}
+.statement blockquote{margin:0;padding-left:1rem;border-left:3px solid var(--bark);font-family:var(--serif);font-size:1.1rem;line-height:1.5}
 .statement .ph{background:rgba(255,255,255,.65);padding:0 .3rem;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.topics{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:2rem 3.5rem;align-items:start;margin-top:4.25rem}
-.topics-intro p{color:var(--muted)}
-.topics-intro p:last-child{margin:0}
-@media (min-width:861px) and (min-height:700px){.topics-intro{position:sticky;top:6rem}}
+.topics{margin-top:2.5rem}
+.topics h3{margin-bottom:1rem}
+.topics-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1.25rem;align-items:start}
+.topics-list details{margin:0}
 details{background:var(--card);border-radius:12px;margin-bottom:.6rem;box-shadow:0 1px 2px rgba(30,43,35,.05);border:1px solid var(--line);transition:border-color .15s,box-shadow .15s}
 details:hover{border-color:var(--rule)}
 details[open]{border-color:var(--honey);box-shadow:var(--shadow)}
@@ -315,17 +324,12 @@ details .body{padding:0 1.25rem 1.1rem 3.65rem}
 details .body p{margin-bottom:.6rem}
 details .body p:last-child{margin-bottom:0}
 .tag{font-weight:600;color:var(--bark)}
-.rules-wrap{margin-top:4rem}
-.rules{margin:1.25rem 0 0;padding-left:1.25rem;color:var(--muted)}
+.rules-wrap{margin-top:2.75rem}
+.rules{margin:.9rem 0 0;padding-left:1.25rem;color:var(--muted)}
 .rules li{margin-bottom:.5rem}
 .rules strong{color:var(--ink)}
-.portal{display:flex;gap:.75rem;align-items:flex-start;margin:2.5rem 0 0;padding:1rem 1.25rem;border:1.5px dashed var(--rule);border-radius:12px;color:var(--muted)}
-.portal::before{content:"";flex:none;width:1.15rem;height:1.15rem;margin-top:.25rem;background:var(--bark);-webkit-mask:var(--i-info) center/contain no-repeat;mask:var(--i-info) center/contain no-repeat}
 
-.awards{margin:1.25rem 0 0;color:var(--muted)}
-.short-note{margin:1.5rem 0 0;padding:1.25rem 1.4rem;border:1.5px dashed var(--rule);border-radius:12px;color:var(--muted);font-size:.95rem;overflow-wrap:anywhere}
-.reviewers{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2rem;margin:3rem 0 0;padding:1.75rem 2rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--honey);border-radius:var(--radius);box-shadow:var(--shadow)}
-.reviewers h3{margin:0}
+.awards{margin:.9rem 0 0;color:var(--muted)}
 
 /* dates: vertical timeline */
 #dates .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);column-gap:4.5rem;align-items:start}
@@ -333,6 +337,10 @@ details .body p:last-child{margin-bottom:0}
 #dates .note{display:flex;gap:.7rem;align-items:flex-start;margin:2rem 0 0;padding:1.2rem 1.3rem;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--honey);border-radius:var(--radius);box-shadow:var(--shadow);font-size:.92rem;color:var(--muted)}
 #dates .note::before{content:"";flex:none;width:1.1rem;height:1.1rem;margin-top:.2rem;background:var(--bark);-webkit-mask:var(--i-info) center/contain no-repeat;mask:var(--i-info) center/contain no-repeat}
 #dates .note p{margin:0}
+.reviewers{margin-top:1.25rem;padding:1.5rem 1.4rem 1.6rem;border-radius:var(--radius);color:#D5DCCE;background:radial-gradient(320px 200px at 100% 0,rgba(227,167,47,.22),transparent 70%),var(--forest);box-shadow:var(--shadow)}
+.reviewers h3{margin:0 0 .5rem;font-size:1.45rem;color:var(--cream)}
+.reviewers p{margin:0 0 1.15rem;font-size:.95rem}
+.reviewers .btn{padding:.75rem 1.15rem}
 .timeline{list-style:none;margin:2rem 0 0;padding:0;position:relative}
 .timeline::before{content:"";position:absolute;left:.55rem;top:.6rem;bottom:.6rem;width:2px;background:linear-gradient(var(--rule),var(--honey))}
 .timeline li{display:grid;grid-template-columns:10.5rem 1fr;gap:1.25rem;padding:.85rem 1rem .85rem 2.4rem;position:relative;border-radius:10px;transition:background .15s}
@@ -341,7 +349,7 @@ details .body p:last-child{margin-bottom:0}
 .timeline time{font-weight:600}
 .timeline .ev p{margin:0}
 .timeline .ev p + p{margin-top:.4rem}
-.timeline .chip{margin-left:.4rem}
+.timeline .chip{font-size:.9em;white-space:nowrap}
 .timeline li.next{background:linear-gradient(90deg,var(--honey-soft),rgba(245,223,160,0))}
 .timeline li.next::before{background:var(--honey);border-color:var(--honey);box-shadow:0 0 0 5px rgba(227,167,47,.3)}
 .timeline .badge{display:inline-block;margin-left:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.04em;background:var(--ink);color:var(--paper);border-radius:999px;padding:.08rem .55rem;vertical-align:1px}
@@ -351,8 +359,8 @@ details .body p:last-child{margin-bottom:0}
 .timeline li.final time{color:var(--honey)}
 
 /* program */
-.sched{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem}
-.sched > div{padding:1.6rem 1.6rem 1.1rem}
+.sched{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.sched > div{padding:1.5rem 1.25rem 1.1rem}
 .sched h3{margin-bottom:.75rem;display:flex;align-items:center;gap:.6rem}
 .sched h3::before{content:"";width:.8rem;height:.8rem;border-radius:50%;background:var(--honey)}
 .sched > div:last-child h3::before{background:var(--bark)}
@@ -374,12 +382,6 @@ details .body p:last-child{margin-bottom:0}
 .legend li{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .75rem .3rem .6rem;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .legend li::before{content:"";width:.7rem;height:.7rem;border-radius:3px;background:var(--k)}
 .legend .open{--k:#6B4A35}.legend .inv{--k:#3F6587}.legend .spot{--k:#A63A45}.legend .post{--k:#C88A12}.legend .rt{--k:#3E7A52}.legend .brk{--k:#A3AB9B}
-.rtx{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2fr);gap:1.5rem 3rem;margin-top:2rem;padding:2rem 2.25rem;border-radius:var(--radius);background:linear-gradient(135deg,rgba(62,122,82,.13),rgba(62,122,82,.05));border:1px solid rgba(62,122,82,.2)}
-.rtx h3{color:#2C6340}
-.rtx > div > p{margin:0;color:var(--muted)}
-.rtx ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
-.rtx li{font-size:.95rem;color:var(--muted)}
-.rtx li strong{display:block;margin-bottom:.3rem;padding-top:.7rem;border-top:2px solid var(--moss);font-size:1rem;color:var(--ink)}
 
 /* audience */
 .aud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem 3.5rem;align-items:start}
@@ -418,16 +420,16 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
   .nav .brand{font-size:0;gap:0}
   .cats{grid-template-columns:1fr 1fr}
   .cats-intro{grid-column:1/-1;padding:0}
-  .rtx,.agenda{grid-template-columns:1fr}
+  .agenda{grid-template-columns:1fr}
   #organizers .people{grid-template-columns:repeat(3,minmax(0,1fr))}
   #pc-leads .person{flex-basis:calc((100% - 3rem) / 3)}
 }
 @media (max-width:860px){
-  section{padding:4.25rem 0}
-  .hero{padding:2.75rem 0 6.5rem}
+  section{padding:3rem 0}
+  .hero{padding:2.25rem 0 4.75rem}
   .hero::after{height:1.75rem}
   .hero-grid{margin-top:1.75rem}
-  .hero-grid,.split,.cfp-intro,.topics,.aud,.access,.sched,#dates .wrap{grid-template-columns:1fr;gap:2rem}
+  .hero-grid,.split,.cfp-intro,.aud,.access,.sched,#dates .wrap{grid-template-columns:1fr;gap:2rem}
   .facts{margin-top:-3.5rem}
   .facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts li + li::before{display:none}
@@ -435,11 +437,10 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
   .facts li:nth-child(n+3){border-top:1px solid var(--line)}
   .facts a{padding:1.25rem 1.2rem}
   .facts + main > section:first-child{padding-top:3.75rem}
-  .zones,.track{grid-template-columns:1fr}
-  .rtx ul{grid-template-columns:1fr}
+  .zones,.track,.topics-list,.statement .examples{grid-template-columns:minmax(0,1fr)}
   .timeline li{grid-template-columns:1fr;gap:.15rem}
   .nav .wrap{gap:.75rem}
-  .aims,.estimate{padding:1.6rem 1.4rem 1.3rem}
+  .estimate{padding:1.6rem 1.4rem 1.3rem}
   #speakers .person{flex-basis:calc((100% - 1.5rem) / 2)}
   #organizers .people{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
   #organizers .person{padding:1.5rem .9rem 1.3rem}
@@ -449,7 +450,7 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
   .readout{min-height:3.4rem}
   .statement{padding:1.75rem 1.5rem 1.5rem}
   .statement::before{font-size:5.5rem;right:1rem;top:.6rem}
-  .rtx,.agenda{padding:1.6rem 1.4rem}
+  .agenda{padding:1.6rem 1.4rem}
   footer .wrap{grid-template-columns:1fr}
   .foot-links{flex-direction:row;flex-wrap:wrap;gap:.5rem 1.75rem;padding-top:0}
 }
@@ -496,9 +497,9 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
     <ul>
       <li><a href="#zones">Overview</a></li>
       <li><a href="#about">Motivation</a></li>
-      <li><a href="#speakers">Speakers</a></li>
       <li><a href="#cfp">Call for papers</a></li>
       <li><a href="#dates">Dates</a></li>
+      <li><a href="#speakers">Speakers</a></li>
       <li><a href="#schedule">Program</a></li>
       <li><a href="#organizers">Organizers</a></li>
       <li><a href="#sponsors">Sponsors</a></li>
@@ -519,7 +520,8 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
           <li class="m-day">Full day, in person</li>
         </ul>
         <div class="btns">
-          <a class="btn btn-gold" href="#cfp" data-goatcounter-click="cta: call for papers">Call for papers</a>
+          <a class="btn btn-gold" href="https://openreview.net/group?id=ICLR.cc/2027/Workshop/Goldilocks" target="_blank" rel="noopener" data-goatcounter-click="cta: submit (hero)">Submit paper</a>
+          <a class="btn btn-line" href="#cfp" data-goatcounter-click="cta: call for papers">Call for papers</a>
           <a class="btn btn-line" href="#dates" data-goatcounter-click="cta: important dates">Important dates</a>
         </div>
       </div>
@@ -601,7 +603,7 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
 
 <section id="about" class="band-2">
   <div class="wrap split">
-    <div class="prose">
+    <div class="motivation">
       <h2>Motivation</h2>
       <p>Agentic AI research is moving towards systems that combine models, reasoning procedures, tools, memory, retrieval, agents, human input, and training and inference pipelines. As the number of interacting components grows, effective configurations become harder to find, and findings from one system may not carry over to another.</p>
       <p>Research on saturation, allocation and synergy currently appears as isolated ablations or heuristics. Papers often report the best configuration without describing the performance landscape around it, the mechanisms behind the optimum, the conditions under which it holds, or whether it transfers. This makes it hard to recognize recurring patterns and to develop general principles and methods.</p>
@@ -629,47 +631,7 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
   </div>
 </section>
 
-<section id="speakers">
-  <div class="wrap">
-    <div class="head">
-      <h2>Invited speakers</h2>
-    </div>
-    <div class="people">
-      <article class="person">
-        <div class="mono"><img src="photos/tambe.jpg" alt="Milind Tambe" width="400" height="400" loading="lazy" decoding="async"></div>
-        <h3><a href="https://teamcore.seas.harvard.edu/tambe">Milind Tambe</a></h3>
-        <p>Gordon McKay Professor of Computer Science</p>
-        <p class="aff">Harvard University and Google DeepMind</p>
-      </article>
-      <article class="person">
-        <div class="mono"><img src="photos/veloso.jpg" alt="Manuela Veloso" width="250" height="329" loading="lazy" decoding="async"></div>
-        <h3><a href="https://www.cs.cmu.edu/~mmv/">Manuela Veloso</a></h3>
-        <p>Herbert A. Simon University Professor Emerita</p>
-        <p class="aff">Carnegie Mellon University</p>
-      </article>
-      <article class="person">
-        <div class="mono"><img src="photos/leyton-brown.jpg" alt="Kevin Leyton-Brown" width="355" height="400" loading="lazy" decoding="async"></div>
-        <h3><a href="https://www.cs.ubc.ca/~kevinlb/">Kevin Leyton-Brown</a></h3>
-        <p>Professor of Computer Science</p>
-        <p class="aff">University of British Columbia</p>
-      </article>
-      <article class="person">
-        <div class="mono"><img src="photos/balandat.jpg" alt="Maximilian Balandat" width="200" height="200" loading="lazy" decoding="async"></div>
-        <h3><a href="https://scholar.google.com/citations?user=N0iLicUAAAAJ">Maximilian Balandat</a></h3>
-        <p>Principal AI Engineer</p>
-        <p class="aff">Atomic Machines</p>
-      </article>
-      <article class="person">
-        <div class="mono"><img src="photos/bosselut.jpg" alt="Antoine Bosselut" width="130" height="130" loading="lazy" decoding="async"></div>
-        <h3><a href="https://atcbosselut.github.io/">Antoine Bosselut</a></h3>
-        <p>Assistant Professor</p>
-        <p class="aff">EPFL</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="cfp" class="band-2">
+<section id="cfp">
   <div class="wrap">
     <h2>Call for papers</h2>
     <div class="cfp-intro">
@@ -690,7 +652,9 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
         </div>
         <div class="track-text">
           <p>Novel or ongoing work, reviewed double-blind by at least two reviewers.</p>
+          <p>Authors of short papers will be earmarked for potential funding from ICLR, but need to submit a separate application for Financial Assistance that evaluates their eligibility.</p>
           <p class="chips"><span class="chip due">Due 1 Feb 2027</span><span class="chip prize">Best paper awards</span></p>
+          <a class="btn btn-gold" href="https://openreview.net/group?id=ICLR.cc/2027/Workshop/Goldilocks" target="_blank" rel="noopener" data-goatcounter-click="cta: submit (main track)">Submit on OpenReview</a>
         </div>
       </article>
       <article class="track">
@@ -700,26 +664,33 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
         </div>
         <div class="track-text">
           <p>Builds on an accepted Main Track paper, with at least one original author and at least one new collaborator, so attendees who did not submit can develop ideas with workshop authors. Early-stage ideas without experiments are welcome. Papers in this track will not be peer-reviewed; instead, they will be judged by the organizers for relevance to the workshop. The aim is to encourage rapid cross-paper collaboration while giving participants a lightweight, timestamped way to stake out promising new ideas developed via the workshop.</p>
-          <p class="chips"><span class="chip due">Due 27 Apr 2027</span><span class="chip prize">Incentive awards</span></p>
+          <p class="chips"><span class="chip due">Opens 1 Apr 2027</span><span class="chip due">Due 27 Apr 2027</span><span class="chip prize">Incentive awards</span></p>
         </div>
       </article>
     </div>
-    <p class="short-note">Since 2025, ICLR has discontinued the separate “Tiny Papers” track, and is instead requiring each workshop to accept short (3–5 pages in ICLR format, exact page length to be determined by each workshop) paper submissions, with an eye towards inclusion; see <a href="https://iclr.cc/Conferences/2025/CallForTinyPapers" target="_blank" rel="noopener">https://iclr.cc/Conferences/2025/CallForTinyPapers</a> for a history of the ICLR tiny papers initiative. Authors of these papers will be earmarked for potential funding from ICLR, but need to submit a separate application for Financial Assistance that evaluates their eligibility.</p>
+
+    <div class="rules-wrap">
+      <h3>Submission and review</h3>
+      <ul class="rules">
+        <li><strong>Format and review:</strong> Submissions use the <a href="https://github.com/ICLR/Master-Template/raw/master/iclr2027.zip">ICLR 2027 template</a>. Each submitted paper must nominate one reciprocal reviewer. </li>
+        <li><strong>Novel or ongoing work:</strong> Papers already published at archival venues, or accepted to the ICLR 2027 main conference, will not be considered.</li>
+        <li><strong>AI policy:</strong> Authors must follow the <a href="https://iclr.cc/Conferences/2027/AIPolicyForAuthors" target="_blank" rel="noopener">ICLR 2027 AI Policy for Authors</a>, including its AI-use disclosure section. Reviewers must follow the <a href="https://iclr.cc/Conferences/2027/AIPolicyForReviewers" target="_blank" rel="noopener">ICLR 2027 AI Policy for Reviewers</a>. AI assistance is permitted, but AI systems may not act as primary authors or reviewers in any track. AI-generated papers are not permitted as short papers.</li>
+        <li><strong>Non-archival:</strong> Accepted Main Track and Collaboration Track papers will be hosted publicly on this website and on OpenReview, as a record of the ideas and collaborations developed through the workshop.</li>
+      </ul>
+    </div>
 
     <div class="statement">
       <h3>Goldilocks statement</h3>
       <p style="margin:0">Please include a one-sentence Goldilocks statement in the abstract or introduction of your paper that explains how the paper relates to the topics below. An existing sentence can serve this purpose. For example:</p>
-      <blockquote>“This paper investigates <span class="ph">[problem or method]</span> in <span class="ph">[setting]</span>, with a focus on <span class="ph">[saturation, allocation, or synergy]</span>.”</blockquote>
-      <blockquote>“This paper uses agents to investigate or solve <span class="ph">[empirical or theoretical problem]</span> involving <span class="ph">[saturation, allocation, synergy, or a related topic]</span>.”</blockquote>
+      <div class="examples">
+        <blockquote>“This paper uses agents to investigate or solve <span class="ph">[empirical or theoretical problem]</span> involving <span class="ph">[saturation, allocation, synergy, or a related topic]</span>.”</blockquote>
+        <blockquote>“This paper investigates <span class="ph">[problem or method]</span> in <span class="ph">[setting]</span>, with a focus on <span class="ph">[saturation, allocation, or synergy]</span>.”</blockquote>
+      </div>
       <p style="margin:.8rem 0 0">These examples are illustrative, and any wording that clearly explains the connection is fine.</p>
     </div>
 
     <div class="topics">
-      <div class="topics-intro">
-        <h3>Topics</h3>
-        <p>Topics include, but are not limited to, the following.</p>
-        <p>We particularly encourage submissions that advance our understanding of Goldilocks problems or develop methods for addressing them. What gives rise to saturation, allocation trade-offs or synergy? How do these phenomena vary across models, tasks or settings? How can they be characterized, explained or optimized? How can agents help investigate or solve them?</p>
-      </div>
+      <h3>Topics</h3>
       <div class="topics-list">
         <details>
           <summary>Saturation in agents</summary>
@@ -766,42 +737,73 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
     </div>
 
     <div class="rules-wrap">
-      <h3>Submission and review</h3>
-      <ul class="rules">
-        <li><strong>Format and review:</strong> Submissions use the <a href="https://github.com/ICLR/Master-Template/raw/master/iclr2027.zip">ICLR 2027 template</a>. Each submitted paper must nominate one reciprocal reviewer. </li>
-        <li><strong>Novel or ongoing work:</strong> Papers published at archival venues, including the ICLR 2027 main conference, will not be considered.</li>
-        <li><strong>AI policy:</strong> Authors must follow the <a href="https://iclr.cc/Conferences/2027/AIPolicyForAuthors" target="_blank" rel="noopener">ICLR 2027 AI Policy for Authors</a>, including its AI-use disclosure section. Reviewers must follow the <a href="https://iclr.cc/Conferences/2027/AIPolicyForReviewers" target="_blank" rel="noopener">ICLR 2027 AI Policy for Reviewers</a>. AI assistance is permitted, but AI systems may not act as primary authors or reviewers in any track.</li>
-        <li><strong>Non-archival:</strong> Accepted Main Track and Collaboration Track papers will be hosted publicly on this website and on OpenReview, as a record of the ideas and collaborations developed through the workshop.</li>
-      </ul>
-    </div>
-
-    <div class="rules-wrap">
       <h3>Awards and support</h3>
-      <p class="awards">Funding for awards, travel and refreshments is already secured. Best paper awards in the Main Track total US$1,000. Incentive awards in the Collaboration Track total US$500. Travel grants of US$3,000 support attendees who need them, including young researchers. A further US$1,000 covers the lunch and coffee breaks after the roundtables.</p>
+      <p class="awards">We will present best paper awards totaling US$1,000 in the Main Track and incentive awards totaling US$500 in the Collaboration Track. We also plan to offer travel grants for students, early-career researchers and others in need. Details will be announced later.</p>
     </div>
 
-    <p class="portal"><span>Authors can submit papers on <a href="https://openreview.net/group?id=ICLR.cc/2027/Workshop/Goldilocks" target="_blank" rel="noopener">OpenReview</a>, using the <a href="https://github.com/ICLR/Master-Template/raw/master/iclr2027.zip">ICLR 2027 author kit</a>.</span></p>
+  </div>
+</section>
 
-    <div class="reviewers" id="reviewers">
-      <h3>Sign up as a reviewer</h3>
-      <a class="btn btn-gold" href="https://forms.gle/28M2cWBLoWQbzwsy5" target="_blank" rel="noopener" data-goatcounter-click="cta: reviewer sign-up">Google Form</a>
+<section id="dates" class="band-2">
+  <div class="wrap">
+    <h2>Important dates</h2>
+    <ol class="timeline">
+      <li data-date="2026-12-01"><time datetime="2026-12-01">1 Dec 2026</time><div class="ev"><p>Call for <span class="chip mt">Main Track</span> papers opens</p></div></li>
+      <li data-date="2027-02-01"><time datetime="2027-02-01">1 Feb 2027</time><div class="ev"><p><span class="chip mt">Main Track</span> submission deadline</p></div></li>
+      <li data-date="2027-02-26"><time datetime="2027-02-26">26 Feb 2027</time><div class="ev"><p><span class="chip mt">Main Track</span> final decisions</p></div></li>
+      <li data-date="2027-04-01"><time datetime="2027-04-01">1 Apr 2027</time><div class="ev"><p><span class="chip mt">Main Track</span> camera-ready papers and posters due</p><p>Call for <span class="chip co">Collaboration Track</span> papers opens</p></div></li>
+      <li data-date="2027-04-27"><time datetime="2027-04-27">27 Apr 2027</time><div class="ev"><p><span class="chip co">Collaboration Track</span> submission deadline</p></div></li>
+      <li data-date="2027-04-28"><time datetime="2027-04-28">28 Apr 2027</time><div class="ev"><p><span class="chip co">Collaboration Track</span> final decisions</p></div></li>
+      <li data-date="2027-04-30" class="final"><time datetime="2027-04-29">29 or 30 Apr 2027</time><div class="ev"><p>Workshop day in San Francisco</p></div></li>
+    </ol>
+    <div class="side">
+      <div class="note"><p>All deadlines are 11:59 pm Anywhere on Earth (AoE). The workshop day will be set by ICLR (TBC).</p></div>
+      <div class="reviewers" id="reviewers">
+        <h3>Call for reviewers</h3>
+        <p>We are looking for reviewers for the Main Track. Reviewers are expected to complete their reviews between 1 and 25 February 2027. We appreciate your support!</p>
+        <a class="btn btn-gold" href="https://forms.gle/28M2cWBLoWQbzwsy5" target="_blank" rel="noopener" data-goatcounter-click="cta: reviewer sign-up">Sign up as a reviewer</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="dates">
+<section id="speakers">
   <div class="wrap">
-    <h2>Important dates</h2>
-    <ol class="timeline">
-      <li data-date="2026-12-01"><time datetime="2026-12-01">1 Dec 2026</time><div class="ev"><p>Call for papers opens <span class="chip mt">Main</span></p></div></li>
-      <li data-date="2027-02-01"><time datetime="2027-02-01">1 Feb 2027</time><div class="ev"><p>Submission deadline <span class="chip mt">Main</span></p></div></li>
-      <li data-date="2027-02-26"><time datetime="2027-02-26">26 Feb 2027</time><div class="ev"><p>Final decisions and reviews released, accepted papers public on OpenReview <span class="chip mt">Main</span></p></div></li>
-      <li data-date="2027-04-01"><time datetime="2027-04-01">1 Apr 2027</time><div class="ev"><p>Camera-ready papers and posters due <span class="chip mt">Main</span></p><p>Call for papers opens <span class="chip co">Collaboration</span></p></div></li>
-      <li data-date="2027-04-27"><time datetime="2027-04-27">27 Apr 2027</time><div class="ev"><p>Submission deadline <span class="chip co">Collaboration</span></p></div></li>
-      <li data-date="2027-04-28"><time datetime="2027-04-28">28 Apr 2027</time><div class="ev"><p>Final decisions <span class="chip co">Collaboration</span></p></div></li>
-      <li data-date="2027-04-30" class="final"><time datetime="2027-04-29">29 or 30 Apr 2027</time><div class="ev"><p>Workshop day in San Francisco</p></div></li>
-    </ol>
-    <div class="note"><p>All deadlines are 11:59 pm Anywhere on Earth (AoE). The workshop day will be set by ICLR (TBC).</p></div>
+    <div class="head">
+      <h2>Invited speakers</h2>
+    </div>
+    <div class="people">
+      <article class="person">
+        <div class="mono"><img src="photos/tambe.jpg" alt="Milind Tambe" width="400" height="400" loading="lazy" decoding="async"></div>
+        <h3><a href="https://teamcore.seas.harvard.edu/tambe">Milind Tambe</a></h3>
+        <p>Gordon McKay Professor of Computer Science</p>
+        <p class="aff">Harvard University and Google DeepMind</p>
+      </article>
+      <article class="person">
+        <div class="mono"><img src="photos/veloso.jpg" alt="Manuela Veloso" width="250" height="329" loading="lazy" decoding="async"></div>
+        <h3><a href="https://www.cs.cmu.edu/~mmv/">Manuela Veloso</a></h3>
+        <p>Herbert A. Simon University Professor Emerita</p>
+        <p class="aff">Carnegie Mellon University</p>
+      </article>
+      <article class="person">
+        <div class="mono"><img src="photos/leyton-brown.jpg" alt="Kevin Leyton-Brown" width="355" height="400" loading="lazy" decoding="async"></div>
+        <h3><a href="https://www.cs.ubc.ca/~kevinlb/">Kevin Leyton-Brown</a></h3>
+        <p>Professor of Computer Science</p>
+        <p class="aff">University of British Columbia</p>
+      </article>
+      <article class="person">
+        <div class="mono"><img src="photos/balandat.jpg" alt="Maximilian Balandat" width="200" height="200" loading="lazy" decoding="async"></div>
+        <h3><a href="https://scholar.google.com/citations?user=N0iLicUAAAAJ">Maximilian Balandat</a></h3>
+        <p>Principal AI Engineer</p>
+        <p class="aff">Atomic Machines</p>
+      </article>
+      <article class="person">
+        <div class="mono"><img src="photos/bosselut.jpg" alt="Antoine Bosselut" width="130" height="130" loading="lazy" decoding="async"></div>
+        <h3><a href="https://atcbosselut.github.io/">Antoine Bosselut</a></h3>
+        <p>Assistant Professor</p>
+        <p class="aff">EPFL</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -847,17 +849,6 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
           </tbody>
         </table>
       </div>
-    </div>
-    <div class="rtx">
-      <div>
-        <h3>Goldilocks Roundtables</h3>
-        <p>Each poster session is followed by a roundtable that combines structured exchange with informal networking.</p>
-      </div>
-      <ul>
-        <li><strong>Moderated</strong>Organizers moderate both roundtables and prepare preliminary questions based on the accepted submissions.</li>
-        <li><strong>Open to all</strong>Four to six participants, invited from the authors of accepted papers and confirmed in advance, open each discussion. All attendees are welcome.</li>
-        <li><strong>Feeds the agenda</strong>Organizers synthesize the emerging research directions into the Goldilocks Research Agenda.</li>
-      </ul>
     </div>
   </div>
 </section>
@@ -925,23 +916,23 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
       <div class="people">
         <article class="person">
           <div class="mono"><img src="photos/ryan.jpeg" alt="Ryan Wei Heng Quek" width="215" height="215" loading="lazy" decoding="async"></div>
-          <h3>Ryan Wei Heng Quek</h3>
+          <h3><a href="https://www.linkedin.com/in/ryan-quek-wei-heng">Ryan Wei Heng Quek</a></h3>
         </article>
         <article class="person">
           <div class="mono"><img src="photos/thanh.jpeg" alt="Quang Thanh Tran" width="400" height="400" loading="lazy" decoding="async"></div>
-          <h3>Quang Thanh Tran</h3>
+          <h3><a href="https://thanhquangtran.github.io/">Quang Thanh Tran</a></h3>
         </article>
         <article class="person">
           <div class="mono"><img src="photos/zhiliang.jpeg" alt="Zhiliang Chen" width="400" height="400" loading="lazy" decoding="async"></div>
-          <h3>Zhiliang Chen</h3>
+          <h3><a href="https://chenzhiliang94.github.io/home/">Zhiliang Chen</a></h3>
         </article>
         <article class="person">
           <div class="mono"><img src="photos/alfred.jpeg" alt="Alfred Wei Lun Leong" width="255" height="255" loading="lazy" decoding="async"></div>
-          <h3>Alfred Wei Lun Leong</h3>
+          <h3><a href="https://www.linkedin.com/in/alfred-leong">Alfred Wei Lun Leong</a></h3>
         </article>
         <article class="person">
           <div class="mono"><img src="photos/shaoyong.jpeg" alt="Shao Yong Ong" width="235" height="235" loading="lazy" decoding="async"></div>
-          <h3>Shao Yong Ong</h3>
+          <h3><a href="https://www.linkedin.com/in/ong-shao-yong-4b85861b5">Shao Yong Ong</a></h3>
         </article>
       </div>
     </div>
