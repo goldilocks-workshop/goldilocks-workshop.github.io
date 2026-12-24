@@ -273,8 +273,10 @@ section{padding:6rem 0}
 .cfp-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3.5rem;align-items:start;margin-bottom:3.75rem}
 .cfp-intro .lead{font-size:1.25rem;line-height:1.55;color:var(--ink)}
 .cfp-intro p:last-child{margin:0;color:var(--muted)}
-.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
-.track{display:flex;flex-direction:column;padding:1.7rem 1.6rem 1.5rem;border-top:4px solid var(--honey)}
+.tracks{display:grid;gap:1.5rem}
+.track{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:1rem 3rem;padding:1.7rem 1.6rem 1.5rem;border-top:4px solid var(--honey)}
+.track-text{display:flex;flex-direction:column;gap:1rem}
+.track-head .len:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
 .track:nth-child(2){border-top-color:var(--cold)}
 .track h4{margin-bottom:.9rem}
 .len{display:flex;align-items:baseline;gap:.45rem;margin:0 0 1rem;padding-bottom:1rem;border-bottom:1px solid var(--line);color:var(--muted);font-size:.95rem}
@@ -282,8 +284,8 @@ section{padding:6rem 0}
 .len i{margin-left:auto;font-style:normal;font-size:.85rem;color:var(--muted)}
 .len b{font:400 2.75rem/1 var(--serif);color:var(--forest);letter-spacing:-.02em}
 .len small{font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--bark);align-self:center}
-.track > p:not(.len):not(.chips){font-size:.95rem;color:var(--muted)}
-.track .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:auto 0 0;padding-top:.4rem}
+.track-text > p:not(.chips){margin:0;font-size:.95rem;color:var(--muted)}
+.track .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0}
 .cats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:1.5rem;margin-top:3.5rem;align-items:stretch}
 .cats-intro{align-self:center;padding-right:1rem}
 .cats-intro p{margin:0;color:var(--muted)}
@@ -433,7 +435,7 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
   .facts li:nth-child(n+3){border-top:1px solid var(--line)}
   .facts a{padding:1.25rem 1.2rem}
   .facts + main > section:first-child{padding-top:3.75rem}
-  .zones,.tracks{grid-template-columns:1fr}
+  .zones,.track{grid-template-columns:1fr}
   .rtx ul{grid-template-columns:1fr}
   .timeline li{grid-template-columns:1fr;gap:.15rem}
   .nav .wrap{gap:.75rem}
@@ -681,17 +683,25 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
     </div>
     <div class="tracks">
       <article class="track">
-        <h4>Main Track</h4>
-        <p class="len pair"><small>Up to</small><b>8</b>pages <i>Full paper</i></p>
-        <p class="len"><b>3–5</b>pages <i>Short paper</i></p>
-        <p>Novel or ongoing work, reviewed double-blind by at least two reviewers.</p>
-        <p class="chips"><span class="chip due">Due 1 Feb 2027</span><span class="chip prize">Best paper awards</span></p>
+        <div class="track-head">
+          <h4>Main Track</h4>
+          <p class="len pair"><small>Up to</small><b>8</b>pages <i>Full paper</i></p>
+          <p class="len"><b>3–5</b>pages <i>Short paper</i></p>
+        </div>
+        <div class="track-text">
+          <p>Novel or ongoing work, reviewed double-blind by at least two reviewers.</p>
+          <p class="chips"><span class="chip due">Due 1 Feb 2027</span><span class="chip prize">Best paper awards</span></p>
+        </div>
       </article>
       <article class="track">
-        <h4>Collaboration Track</h4>
-        <p class="len"><small>Up to</small><b>3</b>pages</p>
-        <p>Builds on an accepted Main Track paper, with at least one original author and at least one new collaborator, so attendees who did not submit can develop ideas with workshop authors. Early-stage ideas without experiments are welcome. Papers in this track will not be peer-reviewed; instead, they will be judged by the organizers for relevance to the workshop. The aim is to encourage rapid cross-paper collaboration while giving participants a lightweight, timestamped way to stake out promising new ideas developed via the workshop.</p>
-        <p class="chips"><span class="chip due">Due 27 Apr 2027</span><span class="chip prize">Incentive awards</span></p>
+        <div class="track-head">
+          <h4>Collaboration Track</h4>
+          <p class="len"><small>Up to</small><b>3</b>pages</p>
+        </div>
+        <div class="track-text">
+          <p>Builds on an accepted Main Track paper, with at least one original author and at least one new collaborator, so attendees who did not submit can develop ideas with workshop authors. Early-stage ideas without experiments are welcome. Papers in this track will not be peer-reviewed; instead, they will be judged by the organizers for relevance to the workshop. The aim is to encourage rapid cross-paper collaboration while giving participants a lightweight, timestamped way to stake out promising new ideas developed via the workshop.</p>
+          <p class="chips"><span class="chip due">Due 27 Apr 2027</span><span class="chip prize">Incentive awards</span></p>
+        </div>
       </article>
     </div>
     <p class="short-note">Since 2025, ICLR has discontinued the separate “Tiny Papers” track, and is instead requiring each workshop to accept short (3–5 pages in ICLR format, exact page length to be determined by each workshop) paper submissions, with an eye towards inclusion; see <a href="https://iclr.cc/Conferences/2025/CallForTinyPapers" target="_blank" rel="noopener">https://iclr.cc/Conferences/2025/CallForTinyPapers</a> for a history of the ICLR tiny papers initiative. Authors of these papers will be earmarked for potential funding from ICLR, but need to submit a separate application for Financial Assistance that evaluates their eligibility.</p>
