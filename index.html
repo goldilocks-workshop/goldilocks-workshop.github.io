@@ -247,6 +247,11 @@ section{padding:4rem 0}
 .person .lens{padding-top:.9rem;border-top:1px dashed var(--rule);font-style:italic}
 #speakers .people{display:flex;flex-wrap:wrap;justify-content:center}
 #speakers .person{flex:0 1 calc((100% - 3rem) / 3)}
+.nb{white-space:nowrap}
+@media (min-width:1080px){
+  #speakers .people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1rem}
+  #speakers .person{padding:1.75rem 1rem 1.5rem}
+}
 #organizers .people{grid-template-columns:repeat(4,minmax(0,1fr))}
 #organizers .person{padding:1.75rem 1.2rem 1.4rem}
 #organizers .mono{width:5.75rem;height:5.75rem}
@@ -796,7 +801,7 @@ footer h3{font:600 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:up
       </article>
       <article class="person">
         <div class="mono"><img src="photos/leyton-brown.jpg" alt="Kevin Leyton-Brown" width="355" height="400" loading="lazy" decoding="async"></div>
-        <h3><a href="https://www.cs.ubc.ca/~kevinlb/">Kevin Leyton-Brown</a></h3>
+        <h3><a href="https://www.cs.ubc.ca/~kevinlb/">Kevin <span class="nb">Leyton-Brown</span></a></h3>
         <p>Professor of Computer Science</p>
         <p class="aff">University of British Columbia</p>
       </article>
