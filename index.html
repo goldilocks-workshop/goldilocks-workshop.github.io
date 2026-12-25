@@ -250,7 +250,11 @@ section{padding:4rem 0}
 .nb{white-space:nowrap}
 @media (min-width:1080px){
   #speakers .people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1rem}
-  #speakers .person{padding:1.75rem 1rem 1.5rem}
+  /* photo, name, title and affiliation share rows, so they line up across the cards */
+  #speakers .person{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;justify-items:center;align-items:start;padding:1.75rem .65rem 1.5rem}
+  #speakers .person h3{width:min-content}
+  #speakers .person p{font-size:.86rem}
+  #speakers .person .aff{margin-top:.35rem}
 }
 #organizers .people{grid-template-columns:repeat(4,minmax(0,1fr))}
 #organizers .person{padding:1.75rem 1.2rem 1.4rem}
